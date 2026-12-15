@@ -7,7 +7,7 @@
 <meta name="description" content="Five open-source AI and computer vision projects you can play with in your browser: parking spot detection, stream privacy blur, geological exploration, a creative engine and a screen recorder.">
 <meta property="og:title" content="Computer Vision & AI Projects">
 <meta property="og:description" content="Parking spot detection, stream text blur, geological exploration AI, creative AI engine and a desktop screen recorder. Play with each demo, earn XP and badges.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👁️</text></svg>">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%234f46e5' stroke-width='2.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 7V5a2 2 0 0 1 2-2h2'/%3E%3Cpath d='M17 3h2a2 2 0 0 1 2 2v2'/%3E%3Cpath d='M21 17v2a2 2 0 0 1-2 2h-2'/%3E%3Cpath d='M7 21H5a2 2 0 0 1-2-2v-2'/%3E%3Ccircle cx='12' cy='12' r='1'/%3E%3Cpath d='M18.944 12.33a1 1 0 0 0 0-.66 7.5 7.5 0 0 0-13.888 0 1 1 0 0 0 0 .66 7.5 7.5 0 0 0 13.888 0'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -80,8 +80,8 @@
 
   .badges { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:10px; }
   .b { display:flex; gap:10px; align-items:center; padding:12px; border-radius:14px; background:var(--panel); border:1px solid var(--line); }
-  .b .e { font-size:26px; } .b b { display:block; font-size:13.5px; } .b small { color:var(--muted); font-size:12px; line-height:1.3; display:block; }
-  .b.lock { opacity:.45; } .b.lock .e { filter:grayscale(1); }
+  .b .e { width:40px; height:40px; border-radius:11px; display:grid; place-items:center; flex:none; color:var(--accent); background:color-mix(in srgb,var(--accent) 12%,transparent); border:1px solid color-mix(in srgb,var(--accent) 28%,transparent); } .b .e .ic { width:20px; height:20px; } .b b { display:block; font-size:13.5px; } .b small { color:var(--muted); font-size:12px; line-height:1.3; display:block; }
+  .b.lock { opacity:.55; } .b.lock .e { color:var(--muted); background:var(--panel-2); border-color:var(--line); }
 
   dialog { width:min(1200px,calc(100vw - 24px)); height:min(860px,calc(100vh - 24px)); padding:0; border:1px solid var(--line); border-radius:16px; background:var(--panel); color:var(--text); overflow:hidden; }
   dialog::backdrop { background:rgba(8,10,16,.6); backdrop-filter:blur(3px); }
@@ -89,7 +89,14 @@
   .dhead strong { flex:1; }
   dialog iframe { width:100%; height:calc(100% - 55px); border:0; display:block; background:var(--bg); }
   footer { margin:48px 0 32px; color:var(--muted); font-size:13.5px; }
-  .theme { position:fixed; right:16px; bottom:16px; z-index:40; width:42px; height:42px; border-radius:50%; border:1px solid var(--line); background:var(--panel); cursor:pointer; box-shadow:var(--shadow); font-size:18px; }
+  .theme { position:fixed; right:16px; bottom:16px; z-index:40; width:42px; height:42px; border-radius:50%; border:1px solid var(--line); background:var(--panel); cursor:pointer; box-shadow:var(--shadow); display:grid; place-items:center; }
+  .proj h3 { display:flex; align-items:center; gap:10px; }
+  .proj h3 .pi { width:34px; height:34px; border-radius:10px; display:grid; place-items:center; flex:none; color:var(--accent); background:color-mix(in srgb,var(--accent) 12%,transparent); }
+  .proj h3 .pi .ic { width:19px; height:19px; }
+  .status { display:inline-flex; align-items:center; gap:5px; }
+  .tried span { display:inline-flex; align-items:center; gap:5px; }
+  .quest .ic { color:var(--accent); margin-right:4px; }
+  .wrap .ar-author { width:100%; max-width:none; margin:40px 0 0; }
   @media (prefers-reduced-motion: reduce) { .proj, .thumb img, .btn { transition:none; } }
 </style>
 </head>
@@ -97,12 +104,14 @@
 <div class="wrap">
   <section class="hero">
     <div>
-      <span class="eyebrow">🎮 5 demos · run in your browser · earn XP &amp; badges</span>
+      <span class="eyebrow"><i data-i="gamepad-2"></i> 5 demos · run in your browser · earn XP &amp; badges</span>
       <h1>AI &amp; computer vision you can <em>play with</em>.</h1>
       <p class="lead">Count free parking spots from any photo, hide private info on a live stream, explore the subsurface for minerals, brainstorm with a creative engine, and record your screen. Every project is open source.</p>
       <div class="cta">
-        <a class="btn primary" id="startBtn" href="#projects">▶ Start playing</a>
-        <a class="btn" href="https://github.com/ghostland-dev">GitHub profile</a>
+        <a class="btn primary" id="startBtn" href="#projects"><i data-i="play"></i> Start playing</a>
+        <a class="btn" href="https://github.com/ghostland-dev"><i data-i="github"></i> GitHub</a>
+        <a class="btn" href="https://www.linkedin.com/in/ismail-mouyahada"><i data-i="linkedin"></i> LinkedIn</a>
+        <a class="btn" href="https://www.ismail-mouyahada.com"><i data-i="globe"></i> ismail-mouyahada.com</a>
       </div>
     </div>
     <aside class="card progress" aria-live="polite">
@@ -121,8 +130,8 @@
   <p class="sec">Unlock them by playing with the demos. Progress is saved in this browser only.</p>
   <section class="badges" id="badges"></section>
 
+  <div id="ar-author"></div>
   <footer>
-    Built by <strong>Ismail Mouyahada</strong> · <a href="https://github.com/ghostland-dev">github.com/ghostland-dev</a><br>
     Every demo is hosted on its project's GitHub Pages site. Most run fully in your browser, so your files are never uploaded.
   </footer>
 </div>
@@ -130,12 +139,12 @@
 <dialog id="demo" aria-labelledby="demo-title">
   <div class="dhead">
     <strong id="demo-title">Demo</strong>
-    <a class="btn sm" id="demo-open" href="#" target="_blank" rel="noopener">Open in new tab ↗</a>
-    <button class="btn sm" id="demo-close" type="button" aria-label="Close demo">✕</button>
+    <a class="btn sm" id="demo-open" href="#" target="_blank" rel="noopener"><i data-i="external-link"></i> Open in new tab</a>
+    <button class="btn sm" id="demo-close" type="button" aria-label="Close demo"><i data-i="x"></i></button>
   </div>
   <iframe id="demo-frame" title="Live demo" allow="clipboard-write; display-capture; microphone" loading="lazy"></iframe>
 </dialog>
-<button class="theme" id="theme" type="button" aria-label="Toggle dark mode">🌓</button>
+<button class="theme" id="theme" type="button" aria-label="Toggle dark mode"><i data-i="sun-moon"></i></button>
 
 <script src="kit/arcade.js"></script>
 <script>
@@ -144,27 +153,27 @@ const pagesUrl = id => `https://ghostland-dev.github.io/${id}/`;
 
 const projects = [
   { id: "parking-spot-detector", key: "parking", wide: true, img: "assets/parking.jpg",
-    kicker: "Computer vision · Object detection", title: "🅿️ Parking Spot Detector",
+    kicker: "Computer vision · Object detection", title: "Parking Spot Detector", icon: "square-parking",
     text: "Drop any car-park photo, aerial or angled, portrait or landscape, near or far. Two YOLO models find the vehicles, rows are rebuilt and every gap becomes a free spot.",
     points: ["YOLO11 + YOLO11-OBB (aerial), zoom-in tiles for far cars", "Guess the free spots before the AI does", "Draw or fix spots by hand, export PNG / JSON"],
     tags: ["YOLO11", "ONNX Runtime Web", "OpenCV", "Flask"] },
   { id: "stream-text-blur", key: "blur", wide: true, img: "assets/blur-before.jpg", after: "assets/blur-after.jpg",
-    kicker: "Computer vision · OCR · Privacy", title: "🔍 Stream Text Blur",
+    kicker: "Computer vision · OCR · Privacy", title: "Stream Text Blur", icon: "scan-text",
     text: "Hide emails, IPs, phone numbers, codes, addresses and passwords in stream frames, before your viewers see them. Then race the AI in Leak hunt.",
-    points: ["Smart rules: only sensitive text is hidden", "Blur, pixelate, black bar or 🙈", "Compare before / after with a slider"],
+    points: ["Smart rules: only sensitive text is hidden", "Blur, pixelate, black bar or mask", "Compare before / after with a slider"],
     tags: ["Tesseract", "OpenCV", "Canvas", "Flask"] },
   { id: "geo-exploration-ai", key: "geo", img: "assets/geo.jpg",
-    kicker: "AI · Geoscience · 3D", title: "⛏️ Geo Exploration AI",
+    kicker: "AI · Geoscience · 3D", title: "Geo Exploration AI", icon: "pickaxe",
     text: "A guided mission: read seismic data, fuse geophysics and satellite images, build a 3D model of the subsurface and plan the wells.",
     points: ["8-step mission from Intern to Chief geologist", "Python running in your browser (stlite)"],
     tags: ["Streamlit", "Plotly", "NumPy"] },
   { id: "creative-ai-engine", key: "creative", img: "assets/creative.jpg",
-    kicker: "AI · Generative prototype", title: "🧠 Creative AI Engine",
+    kicker: "AI · Generative prototype", title: "Creative AI Engine", icon: "brain",
     text: "Ideas, art briefs, poems, music sketches and scientific hypotheses from a short prompt, each scored. Daily challenge included.",
-    points: ["5 generators, sample prompts, 🎲 Surprise me", "Prototype: networks not trained yet"],
+    points: ["5 generators, sample prompts, Surprise me", "Prototype: networks not trained yet"],
     tags: ["PyTorch", "Flask"] },
   { id: "pyqt-screen-recorder", key: "recorder", img: "assets/recorder.jpg",
-    kicker: "Desktop app", title: "🎥 PyQt Screen Recorder",
+    kicker: "Desktop app", title: "PyQt Screen Recorder", icon: "video",
     text: "Record any screen and your microphone. Try a browser version first, then download the app for Windows, macOS or Linux.",
     points: ["Live preview, screen & mic picker, FPS control", "Builds made by GitHub Actions"],
     tags: ["PyQt6", "mss", "OpenCV"] },
@@ -177,7 +186,7 @@ const el = (tag, attrs = {}, ...kids) => {
   return n;
 };
 
-Arcade.init({ title: "👁️ Computer Vision & AI Projects", accent: "#4f46e5", onChange: renderAll });
+Arcade.init({ title: "Computer Vision & AI Projects", accent: "#4f46e5", onChange: renderAll });
 
 function renderProgress() {
   const s = Arcade.state(), L = Arcade.level(), B = Arcade.BADGES;
@@ -186,13 +195,13 @@ function renderProgress() {
   document.getElementById("rank").textContent = `Level ${L.n} · ${L.title}`;
   document.getElementById("xpline").textContent = `${s.xp} XP` + (L.to ? ` · ${L.to - s.xp} XP to level ${L.n + 1}` : " · max level");
   const tried = document.getElementById("tried"); tried.innerHTML = "";
-  for (const p of projects) tried.append(el("span", { class: s.tried[p.key] ? "on" : "" }, (s.tried[p.key] ? "✓ " : "") + p.title.split(" ").slice(1).join(" ")));
+  for (const p of projects) { const t = el("span", { class: s.tried[p.key] ? "on" : "" }); t.innerHTML = (s.tried[p.key] ? Arcade.icon("check") : "") + p.title; tried.append(t); }
   const got = Object.keys(s.badges).length, total = Object.keys(B).length;
   document.getElementById("bcount").textContent = `${Object.keys(s.tried).length}/5 demos tried · ${got}/${total} badges`;
   const next = projects.find(p => !s.tried[p.key]);
   const q = document.getElementById("quest");
-  q.innerHTML = next ? `🎯 <b>Next quest:</b> try <a href="#${next.id}" data-play="${next.id}">${next.title}</a> (+40 XP${Object.keys(s.tried).length === 2 ? ", unlocks 🧭 Explorer" : ""})`
-    : got < total ? `🏆 All demos tried! ${total - got} badges left to unlock.` : "👑 Everything unlocked. Legend.";
+  q.innerHTML = next ? `${Arcade.icon("target")}<b>Next quest:</b> try <a href="#${next.id}" data-play="${next.id}">${next.title}</a> (+40 XP${Object.keys(s.tried).length === 2 ? ", unlocks the Explorer badge" : ""})`
+    : got < total ? `${Arcade.icon("trophy")}All demos tried! ${total - got} badges left to unlock.` : `${Arcade.icon("medal")}Everything unlocked. Legend.`;
   const link = q.querySelector("[data-play]"); if (link) link.onclick = e => { e.preventDefault(); openDemo(projects.find(p => p.id === link.dataset.play)); };
 }
 
@@ -202,17 +211,18 @@ function renderProjects() {
     const mine = Object.entries(Arcade.BADGES).filter(([, b]) => b.p === p.key), got = mine.filter(([id]) => s.badges[id]).length;
     const thumb = el("div", { class: "thumb" }, el("img", { src: p.img, alt: "", loading: "lazy" }));
     if (p.after) { thumb.append(el("img", { class: "after", src: p.after, alt: "", loading: "lazy" }), el("span", { class: "hint" }, "Hover: after")); }
-    thumb.append(el("span", { class: "status" + (s.tried[p.key] ? " done" : "") }, s.tried[p.key] ? "✓ Tried" : "✨ New"));
+    { const st = el("span", { class: "status" + (s.tried[p.key] ? " done" : "") }); st.innerHTML = s.tried[p.key] ? Arcade.icon("check") + "Tried" : Arcade.icon("sparkles") + "New"; thumb.append(st); }
     const actions = el("div", { class: "actions" });
-    const play = el("button", { class: "btn primary sm", type: "button" }, p.key === "recorder" ? "▶ Try & download" : "▶ Play here");
+    const play = el("button", { class: "btn primary sm", type: "button" }); play.innerHTML = Arcade.icon("play") + (p.key === "recorder" ? "Try & download" : "Play here");
     play.onclick = () => openDemo(p);
-    actions.append(play, el("a", { class: "btn sm", href: pagesUrl(p.id), target: "_blank", rel: "noopener" }, "Open ↗"));
-    actions.append(el("a", { class: "btn sm", href: GH + p.id }, "Code"));
-    const bprog = el("div", { class: "bprog" }, `🏅 ${got}/${mine.length}`, el("i", {}, el("b", { style: `width:${mine.length ? got / mine.length * 100 : 0}%` })));
+    const open = el("a", { class: "btn sm", href: pagesUrl(p.id), target: "_blank", rel: "noopener" }); open.innerHTML = Arcade.icon("external-link") + "Open";
+    const code = el("a", { class: "btn sm", href: GH + p.id }); code.innerHTML = Arcade.icon("github") + "Code";
+    actions.append(play, open, code);
+    const bprog = el("div", { class: "bprog" }, el("i", { "data-i": "medal", style: "flex:none;height:auto;background:none" }), `${got}/${mine.length}`, el("i", {}, el("b", { style: `width:${mine.length ? got / mine.length * 100 : 0}%` })));
     const card = el("article", { class: "card proj" + (p.wide ? " wide" : ""), id: p.id },
       thumb,
       el("div", { class: "body" },
-        el("div", { class: "kicker" }, p.kicker), el("h3", {}, p.title), el("p", {}, p.text),
+        el("div", { class: "kicker" }, p.kicker), el("h3", {}, el("span", { class: "pi" }, el("i", { "data-i": p.icon })), p.title), el("p", {}, p.text),
         el("ul", {}, ...p.points.map(t => el("li", {}, t))),
         el("div", { class: "chips" }, ...p.tags.map(t => el("span", { class: "chip" }, t))),
         bprog, actions));
@@ -224,7 +234,7 @@ function renderBadges() {
   const s = Arcade.state(), box = document.getElementById("badges"); box.innerHTML = "";
   for (const [id, b] of Object.entries(Arcade.BADGES)) {
     box.append(el("div", { class: "b" + (s.badges[id] ? "" : " lock"), title: b.d },
-      el("span", { class: "e" }, b.e), el("span", {}, el("b", {}, b.t), el("small", {}, b.d))));
+      el("span", { class: "e" }, el("i", { "data-i": b.i })), el("span", {}, el("b", {}, b.t), el("small", {}, b.d))));
   }
 }
 
