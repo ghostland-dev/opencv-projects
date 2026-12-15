@@ -106,7 +106,7 @@
 <footer>
   <div class="wrap">
     Built by <strong>Ismail Mouyahada</strong> · <a href="https://github.com/ghostland-dev">github.com/ghostland-dev</a><br>
-    The demos run on Hugging Face Spaces' free tier. If a demo has been idle, it takes 30–60 seconds to wake up.
+    Each demo is hosted on its project's GitHub Pages site. Most of them run fully in your browser, so your files are never uploaded.
   </div>
 </footer>
 
@@ -122,9 +122,12 @@
 </dialog>
 
 <script>
-// Hugging Face account that hosts the live demos.
+// Each project deploys its own demo to GitHub Pages.
+// HF_USER is the Hugging Face account hosting the server versions (left as the placeholder until they exist).
 const HF_USER = "__HF_USER__";
+const HAS_HF = !HF_USER.startsWith("__");
 const GH = "https://github.com/ghostland-dev/";
+const pagesUrl = id => `https://ghostland-dev.github.io/${id}/`;
 
 const projects = [
   {
@@ -134,7 +137,7 @@ const projects = [
     text: "Upload a photo of a car park and get the number of free and occupied spots, drawn on the image.",
     points: ["YOLOv8 finds cars, motorbikes, buses and trucks", "OpenCV lays out the spots and draws the result", "Scores each spot by overlap, IoU and distance"],
     tags: ["OpenCV", "YOLOv8", "PyTorch", "Flask"],
-    tip: "Works best with angled CCTV-style photos.",
+    tip: "Runs in your browser (YOLOv8n in ONNX). Works best with angled CCTV-style photos.",
   },
   {
     id: "stream-text-blur", wide: false,
@@ -144,6 +147,7 @@ const projects = [
     points: ["Tesseract OCR reads every word with a confidence score", "OpenCV blurs each word above the threshold", "Sliders for OCR confidence and blur strength"],
     tags: ["OpenCV", "Tesseract", "Flask", "React", "Node.js"],
     compare: true,
+    tip: "Runs in your browser with Tesseract.js. Your image is never uploaded.",
   },
   {
     id: "geo-exploration-ai", wide: true,
@@ -152,7 +156,7 @@ const projects = [
     text: "A platform for geological and mining exploration: multimodal data analysis, a predictive 3D model of the subsurface and drilling-site optimization.",
     points: ["Seismic, magnetic, gravity, satellite (NDVI, iron oxide) and text analysis", "3D geological model with slices along X / Y / Z", "Drilling optimization with a genetic algorithm, K-means or random sampling", "FastAPI backend, React frontend, full Docker Compose stack"],
     tags: ["Streamlit", "Plotly", "FastAPI", "scikit-learn", "OpenCV", "Transformers", "React"],
-    tip: "The live demo uses synthetic data, so you can explore every page without files.",
+    tip: "The Streamlit app runs in your browser with stlite, on synthetic data. The first load takes 20–60 s.",
   },
   {
     id: "creative-ai-engine", wide: false,
@@ -161,6 +165,7 @@ const projects = [
     text: "Generates ideas, art briefs, poems, music sketches and scientific hypotheses from a short prompt.",
     points: ["Divergent, analogical and combinatorial PyTorch modules", "REST API with 8 endpoints and a Tailwind UI", "Prototype: networks not trained yet"],
     tags: ["PyTorch", "Flask", "Tailwind CSS"],
+    tip: "PyTorch can't run in the browser, so this demo calls the API hosted on Hugging Face.",
   },
   {
     id: "pyqt-screen-recorder", wide: false, desktop: true,
@@ -169,7 +174,7 @@ const projects = [
     text: "A cross-platform screen recorder with live preview, screen and microphone selection, and FPS control.",
     points: ["Captures with mss and encodes with OpenCV", "Records the microphone with sounddevice", "Windows, macOS and Linux builds made by GitHub Actions"],
     tags: ["PyQt6", "OpenCV", "sounddevice", "PyInstaller"],
-    tip: "A desktop app can't run in the browser. Download the build for your OS.",
+    tip: "A desktop app can't run in the browser. The download page picks the build for your OS.",
   },
 ];
 
@@ -180,7 +185,6 @@ const el = (tag, attrs = {}, ...kids) => {
   return n;
 };
 const spaceUrl = id => `https://huggingface.co/spaces/${HF_USER}/${id}`;
-const embedUrl = id => `https://${HF_USER.toLowerCase().replace(/[^a-z0-9]+/g, "-")}-${id}.hf.space`;
 
 const root = document.getElementById("projects");
 for (const p of projects) {
@@ -197,11 +201,12 @@ for (const p of projects) {
 
   const actions = el("div", { class: "actions" });
   if (p.desktop) {
-    actions.append(el("a", { class: "btn primary", href: GH + p.id + "/releases/latest" }, "⬇ Download"));
+    actions.append(el("a", { class: "btn primary", href: pagesUrl(p.id) }, "⬇ Download"));
   } else {
     const b = el("button", { class: "btn primary", type: "button" }, "▶ Try it here");
     b.addEventListener("click", () => openDemo(p));
-    actions.append(b, el("a", { class: "btn", href: spaceUrl(p.id), target: "_blank", rel: "noopener" }, "🤗 Open demo"));
+    actions.append(b, el("a", { class: "btn", href: pagesUrl(p.id), target: "_blank", rel: "noopener" }, "Open demo ↗"));
+    if (HAS_HF) actions.append(el("a", { class: "btn", href: spaceUrl(p.id), target: "_blank", rel: "noopener" }, "🤗 Hugging Face"));
   }
   actions.append(el("a", { class: "btn", href: GH + p.id }, "Source & docs"));
   card.append(actions);
@@ -211,8 +216,8 @@ for (const p of projects) {
 const dlg = document.getElementById("demo"), frame = document.getElementById("demo-frame");
 function openDemo(p) {
   document.getElementById("demo-title").textContent = p.title;
-  document.getElementById("demo-open").href = spaceUrl(p.id);
-  frame.src = embedUrl(p.id);
+  document.getElementById("demo-open").href = pagesUrl(p.id);
+  frame.src = pagesUrl(p.id);
   dlg.showModal();
 }
 document.getElementById("demo-close").addEventListener("click", () => dlg.close());
