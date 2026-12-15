@@ -16,8 +16,7 @@ The showcase site for five open-source projects built with OpenCV, YOLOv8, Tesse
 
 - A single static `index.html`, served by GitHub Pages from the `main` branch. Each project deploys its own demo to `ghostland-dev.github.io/<repo>/` with a workflow in its repo; **Play here** opens it in a window.
 - **Shared progress.** Every demo loads [`kit/arcade.js`](kit/arcade.js): a top bar with XP, levels and 21 badges. All demos live on the same origin, so progress is shared through `localStorage` and this page updates live (the `storage` event) while you play in the embedded window. Nothing is sent anywhere.
-- Parking, Stream Text Blur and Geo run fully in the browser (ONNX Runtime Web, Tesseract.js, stlite). Creative AI Engine calls its API on Hugging Face and falls back to an offline preview. The recorder has an in-browser version plus desktop downloads.
-- `HF_USER` at the top of the script in `index.html` sets the Hugging Face account. While it is the placeholder, Hugging Face buttons are hidden.
+- Parking, Stream Text Blur and Geo run fully in the browser (ONNX Runtime Web, Tesseract.js, stlite). Creative AI Engine needs PyTorch, so its page shows an offline preview with real pre-generated outputs (run it locally for your own prompts). The recorder has an in-browser version plus desktop downloads.
 
 Preview locally: `python -m http.server` then open http://localhost:8000.
 

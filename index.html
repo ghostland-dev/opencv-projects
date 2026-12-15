@@ -139,12 +139,8 @@
 
 <script src="kit/arcade.js"></script>
 <script>
-// Hugging Face account that hosts the server versions. While it is the placeholder, Hugging Face links are hidden.
-const HF_USER = "__HF_USER__";
-const HAS_HF = !HF_USER.startsWith("__");
 const GH = "https://github.com/ghostland-dev/";
 const pagesUrl = id => `https://ghostland-dev.github.io/${id}/`;
-const spaceUrl = id => `https://huggingface.co/spaces/${HF_USER}/${id}`;
 
 const projects = [
   { id: "parking-spot-detector", key: "parking", wide: true, img: "assets/parking.jpg",
@@ -211,7 +207,6 @@ function renderProjects() {
     const play = el("button", { class: "btn primary sm", type: "button" }, p.key === "recorder" ? "▶ Try & download" : "▶ Play here");
     play.onclick = () => openDemo(p);
     actions.append(play, el("a", { class: "btn sm", href: pagesUrl(p.id), target: "_blank", rel: "noopener" }, "Open ↗"));
-    if (HAS_HF && p.key !== "recorder") actions.append(el("a", { class: "btn sm", href: spaceUrl(p.id), target: "_blank", rel: "noopener" }, "🤗 Space"));
     actions.append(el("a", { class: "btn sm", href: GH + p.id }, "Code"));
     const bprog = el("div", { class: "bprog" }, `🏅 ${got}/${mine.length}`, el("i", {}, el("b", { style: `width:${mine.length ? got / mine.length * 100 : 0}%` })));
     const card = el("article", { class: "card proj" + (p.wide ? " wide" : ""), id: p.id },
