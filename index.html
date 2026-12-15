@@ -3,179 +3,175 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Computer Vision & AI Projects · Ismail Mouyahada</title>
-<meta name="description" content="Five open-source computer vision and AI projects with OpenCV, YOLOv8, Tesseract, PyTorch and Streamlit. Try them live in your browser.">
+<title>Computer Vision &amp; AI Projects</title>
+<meta name="description" content="Five open-source AI and computer vision projects you can play with in your browser: parking spot detection, stream privacy blur, geological exploration, a creative engine and a screen recorder.">
 <meta property="og:title" content="Computer Vision & AI Projects">
-<meta property="og:description" content="Parking spot detection, stream text blur, geological exploration AI, creative AI engine and a desktop screen recorder. Live demos and source code.">
-<meta property="og:image" content="https://ghostland-dev.github.io/opencv-projects/assets/blur-after.jpg">
+<meta property="og:description" content="Parking spot detection, stream text blur, geological exploration AI, creative AI engine and a desktop screen recorder. Play with each demo, earn XP and badges.">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>👁️</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #f7f7f5; --surface: #ffffff; --text: #1c1c1e; --muted: #5f6368; --line: #e3e3e0;
-    --accent: #3b5bdb; --accent-ink: #ffffff; --chip: #eef1fb; --chip-ink: #2f3f8f;
-    --ok: #2b8a3e; --shadow: 0 1px 2px rgba(0,0,0,.04), 0 4px 16px rgba(0,0,0,.05);
+    --bg:#f6f7fb; --panel:#ffffff; --panel-2:#f0f2f8; --text:#121520; --muted:#5d6475; --line:#e2e5ee;
+    --accent:#4f46e5; --accent-2:#db2777; --ok:#16a34a; --shadow:0 1px 2px rgba(16,24,40,.05),0 14px 36px rgba(16,24,40,.08);
+    --ar-bg:var(--bg); --ar-panel:var(--panel); --ar-text:var(--text); --ar-muted:var(--muted); --ar-line:var(--line); --ar-hover:var(--panel-2); --ar-accent:var(--accent);
   }
+  :root[data-theme="dark"] { --bg:#0b0d13; --panel:#141824; --panel-2:#1b2030; --text:#e9ecf4; --muted:#9aa3b8; --line:#262c3d; --accent:#818cf8; --accent-2:#f472b6; --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 36px rgba(0,0,0,.35); }
   @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --bg: #111214; --surface: #1a1b1e; --text: #ececee; --muted: #a1a1a8; --line: #2c2d31;
-      --accent: #7c93ff; --accent-ink: #0d0f1a; --chip: #23283d; --chip-ink: #c3ccff;
-      --ok: #69db7c; --shadow: none;
-    }
+    :root:not([data-theme="light"]) { --bg:#0b0d13; --panel:#141824; --panel-2:#1b2030; --text:#e9ecf4; --muted:#9aa3b8; --line:#262c3d; --accent:#818cf8; --accent-2:#f472b6; --shadow:0 1px 2px rgba(0,0,0,.4),0 14px 36px rgba(0,0,0,.35); }
   }
-  :root[data-theme="dark"] {
-    --bg: #111214; --surface: #1a1b1e; --text: #ececee; --muted: #a1a1a8; --line: #2c2d31;
-    --accent: #7c93ff; --accent-ink: #0d0f1a; --chip: #23283d; --chip-ink: #c3ccff;
-    --ok: #69db7c; --shadow: none;
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body { margin: 0; background: var(--bg); color: var(--text);
-         font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
-  a { color: var(--accent); }
-  .wrap { max-width: 1080px; margin: 0 auto; padding: 0 16px; }
+  * { box-sizing:border-box; }
+  body { margin:0; font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif; background:var(--bg); color:var(--text); line-height:1.55; }
+  a { color:var(--accent); }
+  button { font:inherit; color:inherit; }
+  .wrap { max-width:1160px; margin:0 auto; padding:0 16px; }
+  .hero { padding:48px 0 28px; display:grid; grid-template-columns:1.25fr .9fr; gap:28px; align-items:center; }
+  @media (max-width:900px) { .hero { grid-template-columns:1fr; padding-top:32px; } }
+  .eyebrow { display:inline-flex; gap:8px; align-items:center; padding:5px 12px; border-radius:999px; background:var(--panel); border:1px solid var(--line); font-size:13px; color:var(--muted); margin-bottom:14px; }
+  h1 { margin:0 0 12px; font-size:clamp(32px,5vw,56px); line-height:1.03; letter-spacing:-.03em; font-weight:800; }
+  h1 em { font-style:normal; background:linear-gradient(90deg,var(--accent),var(--accent-2)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .lead { margin:0 0 20px; font-size:18px; color:var(--muted); max-width:640px; }
+  .cta { display:flex; flex-wrap:wrap; gap:10px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:8px; padding:11px 16px; border-radius:12px; border:1px solid var(--line); background:var(--panel); color:var(--text); text-decoration:none; font-weight:700; font-size:14.5px; cursor:pointer; transition:.15s; }
+  .btn:hover { border-color:var(--accent); }
+  .btn.primary { background:linear-gradient(90deg,var(--accent),var(--accent-2)); color:#fff; border:0; box-shadow:0 8px 24px color-mix(in srgb,var(--accent) 30%,transparent); }
+  .btn.sm { padding:8px 12px; font-size:13.5px; border-radius:10px; }
+  .btn:focus-visible { outline:3px solid color-mix(in srgb,var(--accent) 55%,transparent); outline-offset:2px; }
 
-  header.top { display: flex; justify-content: space-between; align-items: center; padding: 18px 0; }
-  .brand { font-weight: 700; letter-spacing: -.01em; text-decoration: none; color: var(--text); }
-  .theme { background: none; border: 1px solid var(--line); color: var(--text); border-radius: 8px;
-           padding: 6px 10px; cursor: pointer; font: inherit; font-size: .9rem; }
+  .card { background:var(--panel); border:1px solid var(--line); border-radius:18px; box-shadow:var(--shadow); }
+  .progress { padding:20px; }
+  .progress .top { display:flex; align-items:center; gap:14px; }
+  .ring { --p:0; width:64px; height:64px; border-radius:50%; display:grid; place-items:center; background:conic-gradient(var(--accent) calc(var(--p)*1turn),var(--line) 0); flex:none; }
+  .ring span { width:52px; height:52px; border-radius:50%; background:var(--panel); display:grid; place-items:center; font-weight:800; font-size:20px; }
+  .progress h2 { margin:0; font-size:18px; }
+  .progress .sub { color:var(--muted); font-size:13.5px; }
+  .tried { display:flex; flex-wrap:wrap; gap:6px; margin:14px 0 10px; }
+  .tried span { padding:4px 10px; border-radius:999px; border:1px solid var(--line); font-size:12.5px; color:var(--muted); }
+  .tried span.on { border-color:var(--ok); color:var(--text); background:color-mix(in srgb,var(--ok) 10%,transparent); }
+  .quest { margin-top:6px; padding:10px 12px; border-radius:12px; background:var(--panel-2); font-size:13.5px; }
+  .quest a { font-weight:700; }
 
-  .hero { padding: 40px 0 28px; }
-  .hero h1 { font-size: clamp(1.9rem, 4.5vw, 2.8rem); line-height: 1.15; margin: 0 0 12px; letter-spacing: -.02em; }
-  .hero p { color: var(--muted); font-size: 1.1rem; max-width: 680px; margin: 0; }
-  .how { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 20px; color: var(--muted); font-size: .95rem; padding: 0; list-style: none; }
-  .how li::before { content: "✓ "; color: var(--ok); font-weight: 700; }
+  h2.sec { font-size:24px; letter-spacing:-.02em; margin:36px 0 6px; }
+  p.sec { color:var(--muted); margin:0 0 18px; }
+  .grid { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:16px; }
+  .proj { grid-column:span 2; display:flex; flex-direction:column; overflow:hidden; transition:transform .15s, box-shadow .15s; }
+  .proj.wide { grid-column:span 3; }
+  .proj:hover { transform:translateY(-3px); }
+  @media (max-width:1000px) { .proj, .proj.wide { grid-column:span 3; } }
+  @media (max-width:640px) { .grid { grid-template-columns:1fr; } .proj, .proj.wide { grid-column:auto; } }
+  .thumb { position:relative; aspect-ratio:16/9; background:var(--panel-2); overflow:hidden; }
+  .thumb img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; transition:opacity .35s; }
+  .thumb .after { opacity:0; }
+  .proj:hover .thumb .after, .proj:focus-within .thumb .after { opacity:1; }
+  .thumb .hint { position:absolute; right:8px; bottom:8px; font-size:11.5px; font-weight:700; padding:3px 8px; border-radius:6px; background:rgba(0,0,0,.6); color:#fff; }
+  .status { position:absolute; left:10px; top:10px; font-size:12px; font-weight:700; padding:3px 9px; border-radius:999px; background:rgba(255,255,255,.92); color:#111; }
+  .status.done { background:var(--ok); color:#fff; }
+  .body { padding:16px 18px 18px; display:flex; flex-direction:column; gap:8px; flex:1; }
+  .kicker { font-size:12px; font-weight:700; letter-spacing:.06em; text-transform:uppercase; color:var(--accent); }
+  .proj h3 { margin:0; font-size:19px; letter-spacing:-.01em; }
+  .proj p { margin:0; color:var(--muted); font-size:14.5px; }
+  .proj ul { margin:2px 0 0; padding-left:18px; font-size:14px; }
+  .chips { display:flex; flex-wrap:wrap; gap:6px; margin-top:4px; }
+  .chip { font-size:12px; padding:3px 9px; border-radius:999px; background:var(--panel-2); color:var(--muted); }
+  .bprog { display:flex; align-items:center; gap:8px; font-size:12.5px; color:var(--muted); margin-top:auto; padding-top:8px; }
+  .bprog i { flex:1; height:6px; border-radius:99px; background:var(--line); overflow:hidden; }
+  .bprog i b { display:block; height:100%; background:linear-gradient(90deg,var(--accent),var(--accent-2)); }
+  .actions { display:flex; flex-wrap:wrap; gap:8px; margin-top:8px; }
 
-  .grid { display: grid; grid-template-columns: 1fr; gap: 18px; padding-bottom: 48px; }
-  @media (min-width: 760px) { .grid { grid-template-columns: 1fr 1fr; } .card.wide { grid-column: 1 / -1; } }
+  .badges { display:grid; grid-template-columns:repeat(auto-fill,minmax(180px,1fr)); gap:10px; }
+  .b { display:flex; gap:10px; align-items:center; padding:12px; border-radius:14px; background:var(--panel); border:1px solid var(--line); }
+  .b .e { font-size:26px; } .b b { display:block; font-size:13.5px; } .b small { color:var(--muted); font-size:12px; line-height:1.3; display:block; }
+  .b.lock { opacity:.45; } .b.lock .e { filter:grayscale(1); }
 
-  .card { background: var(--surface); border: 1px solid var(--line); border-radius: 14px;
-          padding: 22px; box-shadow: var(--shadow); display: flex; flex-direction: column; min-width: 0; }
-  .card h2 { margin: 0 0 4px; font-size: 1.3rem; letter-spacing: -.01em; }
-  .card .kicker { font-size: .8rem; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); margin-bottom: 6px; }
-  .card p { margin: 8px 0; }
-  .card ul { margin: 6px 0 12px; padding-left: 20px; color: var(--muted); }
-  .card ul li { margin: 2px 0; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 16px; }
-  .chip { background: var(--chip); color: var(--chip-ink); border-radius: 999px; padding: 2px 10px; font-size: .8rem; }
-  .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; }
-  .btn { display: inline-flex; align-items: center; gap: 6px; border-radius: 8px; padding: 9px 14px;
-         font: inherit; font-size: .93rem; font-weight: 600; text-decoration: none; cursor: pointer;
-         border: 1px solid var(--line); background: var(--surface); color: var(--text); }
-  .btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
-  .btn:hover { filter: brightness(1.05); }
-  .btn:focus-visible, .theme:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-
-  .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 10px 0 14px; }
-  .compare figure { margin: 0; }
-  .compare img { width: 100%; height: auto; border-radius: 8px; border: 1px solid var(--line); display: block; }
-  .compare figcaption { font-size: .78rem; color: var(--muted); margin-top: 4px; }
-  .note { font-size: .85rem; color: var(--muted); }
-
-  dialog { width: min(1200px, 96vw); height: min(860px, 92vh); padding: 0; border: 1px solid var(--line);
-           border-radius: 14px; background: var(--surface); color: var(--text); }
-  dialog::backdrop { background: rgba(0,0,0,.55); }
-  .dlg-head { display: flex; justify-content: space-between; align-items: center; gap: 10px;
-              padding: 10px 14px; border-bottom: 1px solid var(--line); }
-  .dlg-head strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .dlg-head .btns { display: flex; gap: 6px; flex-shrink: 0; }
-  dialog iframe { width: 100%; height: calc(100% - 56px); border: 0; display: block; background: var(--bg); }
-
-  footer { border-top: 1px solid var(--line); padding: 22px 0 40px; color: var(--muted); font-size: .9rem; }
+  dialog { width:min(1200px,calc(100vw - 24px)); height:min(860px,calc(100vh - 24px)); padding:0; border:1px solid var(--line); border-radius:16px; background:var(--panel); color:var(--text); overflow:hidden; }
+  dialog::backdrop { background:rgba(8,10,16,.6); backdrop-filter:blur(3px); }
+  .dhead { display:flex; align-items:center; gap:10px; padding:10px 12px; border-bottom:1px solid var(--line); }
+  .dhead strong { flex:1; }
+  dialog iframe { width:100%; height:calc(100% - 55px); border:0; display:block; background:var(--bg); }
+  footer { margin:48px 0 32px; color:var(--muted); font-size:13.5px; }
+  .theme { position:fixed; right:16px; bottom:16px; z-index:40; width:42px; height:42px; border-radius:50%; border:1px solid var(--line); background:var(--panel); cursor:pointer; box-shadow:var(--shadow); font-size:18px; }
+  @media (prefers-reduced-motion: reduce) { .proj, .thumb img, .btn { transition:none; } }
 </style>
 </head>
 <body>
 <div class="wrap">
-  <header class="top">
-    <a class="brand" href="./">👁️ Computer Vision & AI Projects</a>
-    <button class="theme" id="theme" type="button" aria-label="Switch color theme">◐ Theme</button>
-  </header>
-
   <section class="hero">
-    <h1>Five open-source projects with OpenCV, YOLO and PyTorch that you can try in your browser.</h1>
-    <p>Every project has a live demo, documented source code and a one-command Docker setup. Pick one, click <strong>Try it here</strong>, and play with it.</p>
-    <ul class="how">
-      <li>No sign-up</li>
-      <li>Runs on free cloud CPUs</li>
-      <li>MIT / AGPL source on GitHub</li>
-    </ul>
+    <div>
+      <span class="eyebrow">🎮 5 demos · run in your browser · earn XP &amp; badges</span>
+      <h1>AI &amp; computer vision you can <em>play with</em>.</h1>
+      <p class="lead">Count free parking spots from any photo, hide private info on a live stream, explore the subsurface for minerals, brainstorm with a creative engine, and record your screen. Every project is open source.</p>
+      <div class="cta">
+        <a class="btn primary" id="startBtn" href="#projects">▶ Start playing</a>
+        <a class="btn" href="https://github.com/ghostland-dev">GitHub profile</a>
+      </div>
+    </div>
+    <aside class="card progress" aria-live="polite">
+      <div class="top"><div class="ring" id="ring"><span id="lvl">1</span></div><div><h2 id="rank">Rookie</h2><div class="sub" id="xpline">0 XP</div></div></div>
+      <div class="tried" id="tried"></div>
+      <div class="sub" id="bcount"></div>
+      <div class="quest" id="quest"></div>
+    </aside>
   </section>
 
-  <main class="grid" id="projects"></main>
+  <h2 class="sec" id="projects">Projects</h2>
+  <p class="sec">Hover a card for a preview. <b>Play here</b> opens the demo in a window without leaving this page.</p>
+  <main class="grid" id="grid"></main>
+
+  <h2 class="sec">Badges</h2>
+  <p class="sec">Unlock them by playing with the demos. Progress is saved in this browser only.</p>
+  <section class="badges" id="badges"></section>
+
+  <footer>
+    Built by <strong>Ismail Mouyahada</strong> · <a href="https://github.com/ghostland-dev">github.com/ghostland-dev</a><br>
+    Every demo is hosted on its project's GitHub Pages site. Most run fully in your browser, so your files are never uploaded.
+  </footer>
 </div>
 
-<footer>
-  <div class="wrap">
-    Built by <strong>Ismail Mouyahada</strong> · <a href="https://github.com/ghostland-dev">github.com/ghostland-dev</a><br>
-    Each demo is hosted on its project's GitHub Pages site. Most of them run fully in your browser, so your files are never uploaded.
-  </div>
-</footer>
-
 <dialog id="demo" aria-labelledby="demo-title">
-  <div class="dlg-head">
+  <div class="dhead">
     <strong id="demo-title">Demo</strong>
-    <div class="btns">
-      <a class="btn" id="demo-open" href="#" target="_blank" rel="noopener">Open in new tab ↗</a>
-      <button class="btn" id="demo-close" type="button" aria-label="Close demo">✕</button>
-    </div>
+    <a class="btn sm" id="demo-open" href="#" target="_blank" rel="noopener">Open in new tab ↗</a>
+    <button class="btn sm" id="demo-close" type="button" aria-label="Close demo">✕</button>
   </div>
-  <iframe id="demo-frame" title="Live demo" allow="clipboard-write" loading="lazy"></iframe>
+  <iframe id="demo-frame" title="Live demo" allow="clipboard-write; display-capture; microphone" loading="lazy"></iframe>
 </dialog>
+<button class="theme" id="theme" type="button" aria-label="Toggle dark mode">🌓</button>
 
+<script src="kit/arcade.js"></script>
 <script>
-// Each project deploys its own demo to GitHub Pages.
-// HF_USER is the Hugging Face account hosting the server versions (left as the placeholder until they exist).
+// Hugging Face account that hosts the server versions. While it is the placeholder, Hugging Face links are hidden.
 const HF_USER = "__HF_USER__";
 const HAS_HF = !HF_USER.startsWith("__");
 const GH = "https://github.com/ghostland-dev/";
 const pagesUrl = id => `https://ghostland-dev.github.io/${id}/`;
+const spaceUrl = id => `https://huggingface.co/spaces/${HF_USER}/${id}`;
 
 const projects = [
-  {
-    id: "parking-spot-detector", wide: false,
-    kicker: "Computer vision · Object detection",
-    title: "🚗 Parking Spot Detector",
-    text: "Upload a photo of a car park and get the number of free and occupied spots, drawn on the image.",
-    points: ["YOLOv8 finds cars, motorbikes, buses and trucks", "OpenCV lays out the spots and draws the result", "Scores each spot by overlap, IoU and distance"],
-    tags: ["OpenCV", "YOLOv8", "PyTorch", "Flask"],
-    tip: "Runs in your browser (YOLOv8n in ONNX). Works best with angled CCTV-style photos.",
-  },
-  {
-    id: "stream-text-blur", wide: false,
-    kicker: "Computer vision · OCR · Privacy",
-    title: "🔍 Stream Text Blur",
-    text: "A Twitch extension prototype that blurs sensitive text (emails, IPs, codes) in a streamer's screen.",
-    points: ["Tesseract OCR reads every word with a confidence score", "OpenCV blurs each word above the threshold", "Sliders for OCR confidence and blur strength"],
-    tags: ["OpenCV", "Tesseract", "Flask", "React", "Node.js"],
-    compare: true,
-    tip: "Runs in your browser with Tesseract.js. Your image is never uploaded.",
-  },
-  {
-    id: "geo-exploration-ai", wide: true,
-    kicker: "AI · Geoscience · 3D modeling",
-    title: "⛏️ Geo Exploration AI",
-    text: "A platform for geological and mining exploration: multimodal data analysis, a predictive 3D model of the subsurface and drilling-site optimization.",
-    points: ["Seismic, magnetic, gravity, satellite (NDVI, iron oxide) and text analysis", "3D geological model with slices along X / Y / Z", "Drilling optimization with a genetic algorithm, K-means or random sampling", "FastAPI backend, React frontend, full Docker Compose stack"],
-    tags: ["Streamlit", "Plotly", "FastAPI", "scikit-learn", "OpenCV", "Transformers", "React"],
-    tip: "The Streamlit app runs in your browser with stlite, on synthetic data. The first load takes 20–60 s.",
-  },
-  {
-    id: "creative-ai-engine", wide: false,
-    kicker: "AI · Generative prototype",
-    title: "🧠 Creative AI Engine",
-    text: "Generates ideas, art briefs, poems, music sketches and scientific hypotheses from a short prompt.",
-    points: ["Divergent, analogical and combinatorial PyTorch modules", "REST API with 8 endpoints and a Tailwind UI", "Prototype: networks not trained yet"],
-    tags: ["PyTorch", "Flask", "Tailwind CSS"],
-    tip: "PyTorch can't run in the browser, so this demo calls the API hosted on Hugging Face.",
-  },
-  {
-    id: "pyqt-screen-recorder", wide: false, desktop: true,
-    kicker: "Desktop app",
-    title: "🎥 PyQt Screen Recorder",
-    text: "A cross-platform screen recorder with live preview, screen and microphone selection, and FPS control.",
-    points: ["Captures with mss and encodes with OpenCV", "Records the microphone with sounddevice", "Windows, macOS and Linux builds made by GitHub Actions"],
-    tags: ["PyQt6", "OpenCV", "sounddevice", "PyInstaller"],
-    tip: "A desktop app can't run in the browser. The download page picks the build for your OS.",
-  },
+  { id: "parking-spot-detector", key: "parking", wide: true, img: "assets/parking.jpg",
+    kicker: "Computer vision · Object detection", title: "🅿️ Parking Spot Detector",
+    text: "Drop any car-park photo, aerial or angled, portrait or landscape, near or far. Two YOLO models find the vehicles, rows are rebuilt and every gap becomes a free spot.",
+    points: ["YOLO11 + YOLO11-OBB (aerial), zoom-in tiles for far cars", "Guess the free spots before the AI does", "Draw or fix spots by hand, export PNG / JSON"],
+    tags: ["YOLO11", "ONNX Runtime Web", "OpenCV", "Flask"] },
+  { id: "stream-text-blur", key: "blur", wide: true, img: "assets/blur-before.jpg", after: "assets/blur-after.jpg",
+    kicker: "Computer vision · OCR · Privacy", title: "🔍 Stream Text Blur",
+    text: "Hide emails, IPs, phone numbers, codes, addresses and passwords in stream frames, before your viewers see them. Then race the AI in Leak hunt.",
+    points: ["Smart rules: only sensitive text is hidden", "Blur, pixelate, black bar or 🙈", "Compare before / after with a slider"],
+    tags: ["Tesseract", "OpenCV", "Canvas", "Flask"] },
+  { id: "geo-exploration-ai", key: "geo", img: "assets/geo.jpg",
+    kicker: "AI · Geoscience · 3D", title: "⛏️ Geo Exploration AI",
+    text: "A guided mission: read seismic data, fuse geophysics and satellite images, build a 3D model of the subsurface and plan the wells.",
+    points: ["8-step mission from Intern to Chief geologist", "Python running in your browser (stlite)"],
+    tags: ["Streamlit", "Plotly", "NumPy"] },
+  { id: "creative-ai-engine", key: "creative", img: "assets/creative.jpg",
+    kicker: "AI · Generative prototype", title: "🧠 Creative AI Engine",
+    text: "Ideas, art briefs, poems, music sketches and scientific hypotheses from a short prompt, each scored. Daily challenge included.",
+    points: ["5 generators, sample prompts, 🎲 Surprise me", "Prototype: networks not trained yet"],
+    tags: ["PyTorch", "Flask"] },
+  { id: "pyqt-screen-recorder", key: "recorder", img: "assets/recorder.jpg",
+    kicker: "Desktop app", title: "🎥 PyQt Screen Recorder",
+    text: "Record any screen and your microphone. Try a browser version first, then download the app for Windows, macOS or Linux.",
+    points: ["Live preview, screen & mic picker, FPS control", "Builds made by GitHub Actions"],
+    tags: ["PyQt6", "mss", "OpenCV"] },
 ];
 
 const el = (tag, attrs = {}, ...kids) => {
@@ -184,35 +180,63 @@ const el = (tag, attrs = {}, ...kids) => {
   for (const k of kids) n.append(k);
   return n;
 };
-const spaceUrl = id => `https://huggingface.co/spaces/${HF_USER}/${id}`;
 
-const root = document.getElementById("projects");
-for (const p of projects) {
-  const card = el("article", { class: "card" + (p.wide ? " wide" : ""), id: p.id });
-  card.append(el("div", { class: "kicker" }, p.kicker), el("h2", {}, p.title), el("p", {}, p.text));
-  if (p.compare) {
-    card.append(el("div", { class: "compare" },
-      el("figure", {}, el("img", { src: "assets/blur-before.jpg", alt: "Synthetic stream frame with an email, an IP address and a bank code visible", loading: "lazy", width: "960", height: "540" }), el("figcaption", {}, "Before")),
-      el("figure", {}, el("img", { src: "assets/blur-after.jpg", alt: "The same frame with all the text blurred", loading: "lazy", width: "960", height: "540" }), el("figcaption", {}, "After"))));
-  }
-  card.append(el("ul", {}, ...p.points.map(t => el("li", {}, t))));
-  card.append(el("div", { class: "chips" }, ...p.tags.map(t => el("span", { class: "chip" }, t))));
-  if (p.tip) card.append(el("p", { class: "note" }, p.tip));
+Arcade.init({ title: "👁️ Computer Vision & AI Projects", accent: "#4f46e5", onChange: renderAll });
 
-  const actions = el("div", { class: "actions" });
-  if (p.desktop) {
-    actions.append(el("a", { class: "btn primary", href: pagesUrl(p.id) }, "⬇ Download"));
-  } else {
-    const b = el("button", { class: "btn primary", type: "button" }, "▶ Try it here");
-    b.addEventListener("click", () => openDemo(p));
-    actions.append(b, el("a", { class: "btn", href: pagesUrl(p.id), target: "_blank", rel: "noopener" }, "Open demo ↗"));
-    if (HAS_HF) actions.append(el("a", { class: "btn", href: spaceUrl(p.id), target: "_blank", rel: "noopener" }, "🤗 Hugging Face"));
-  }
-  actions.append(el("a", { class: "btn", href: GH + p.id }, "Source & docs"));
-  card.append(actions);
-  root.append(card);
+function renderProgress() {
+  const s = Arcade.state(), L = Arcade.level(), B = Arcade.BADGES;
+  document.getElementById("ring").style.setProperty("--p", L.pct.toFixed(3));
+  document.getElementById("lvl").textContent = L.n;
+  document.getElementById("rank").textContent = `Level ${L.n} · ${L.title}`;
+  document.getElementById("xpline").textContent = `${s.xp} XP` + (L.to ? ` · ${L.to - s.xp} XP to level ${L.n + 1}` : " · max level");
+  const tried = document.getElementById("tried"); tried.innerHTML = "";
+  for (const p of projects) tried.append(el("span", { class: s.tried[p.key] ? "on" : "" }, (s.tried[p.key] ? "✓ " : "") + p.title.split(" ").slice(1).join(" ")));
+  const got = Object.keys(s.badges).length, total = Object.keys(B).length;
+  document.getElementById("bcount").textContent = `${Object.keys(s.tried).length}/5 demos tried · ${got}/${total} badges`;
+  const next = projects.find(p => !s.tried[p.key]);
+  const q = document.getElementById("quest");
+  q.innerHTML = next ? `🎯 <b>Next quest:</b> try <a href="#${next.id}" data-play="${next.id}">${next.title}</a> (+40 XP${Object.keys(s.tried).length === 2 ? ", unlocks 🧭 Explorer" : ""})`
+    : got < total ? `🏆 All demos tried! ${total - got} badges left to unlock.` : "👑 Everything unlocked. Legend.";
+  const link = q.querySelector("[data-play]"); if (link) link.onclick = e => { e.preventDefault(); openDemo(projects.find(p => p.id === link.dataset.play)); };
 }
 
+function renderProjects() {
+  const s = Arcade.state(), grid = document.getElementById("grid"); grid.innerHTML = "";
+  for (const p of projects) {
+    const mine = Object.entries(Arcade.BADGES).filter(([, b]) => b.p === p.key), got = mine.filter(([id]) => s.badges[id]).length;
+    const thumb = el("div", { class: "thumb" }, el("img", { src: p.img, alt: "", loading: "lazy" }));
+    if (p.after) { thumb.append(el("img", { class: "after", src: p.after, alt: "", loading: "lazy" }), el("span", { class: "hint" }, "Hover: after")); }
+    thumb.append(el("span", { class: "status" + (s.tried[p.key] ? " done" : "") }, s.tried[p.key] ? "✓ Tried" : "✨ New"));
+    const actions = el("div", { class: "actions" });
+    const play = el("button", { class: "btn primary sm", type: "button" }, p.key === "recorder" ? "▶ Try & download" : "▶ Play here");
+    play.onclick = () => openDemo(p);
+    actions.append(play, el("a", { class: "btn sm", href: pagesUrl(p.id), target: "_blank", rel: "noopener" }, "Open ↗"));
+    if (HAS_HF && p.key !== "recorder") actions.append(el("a", { class: "btn sm", href: spaceUrl(p.id), target: "_blank", rel: "noopener" }, "🤗 Space"));
+    actions.append(el("a", { class: "btn sm", href: GH + p.id }, "Code"));
+    const bprog = el("div", { class: "bprog" }, `🏅 ${got}/${mine.length}`, el("i", {}, el("b", { style: `width:${mine.length ? got / mine.length * 100 : 0}%` })));
+    const card = el("article", { class: "card proj" + (p.wide ? " wide" : ""), id: p.id },
+      thumb,
+      el("div", { class: "body" },
+        el("div", { class: "kicker" }, p.kicker), el("h3", {}, p.title), el("p", {}, p.text),
+        el("ul", {}, ...p.points.map(t => el("li", {}, t))),
+        el("div", { class: "chips" }, ...p.tags.map(t => el("span", { class: "chip" }, t))),
+        bprog, actions));
+    grid.append(card);
+  }
+}
+
+function renderBadges() {
+  const s = Arcade.state(), box = document.getElementById("badges"); box.innerHTML = "";
+  for (const [id, b] of Object.entries(Arcade.BADGES)) {
+    box.append(el("div", { class: "b" + (s.badges[id] ? "" : " lock"), title: b.d },
+      el("span", { class: "e" }, b.e), el("span", {}, el("b", {}, b.t), el("small", {}, b.d))));
+  }
+}
+
+function renderAll() { renderProgress(); renderProjects(); renderBadges(); }
+renderAll();
+
+// ---------- embedded demo ----------
 const dlg = document.getElementById("demo"), frame = document.getElementById("demo-frame");
 function openDemo(p) {
   document.getElementById("demo-title").textContent = p.title;
@@ -221,24 +245,18 @@ function openDemo(p) {
   dlg.showModal();
 }
 document.getElementById("demo-close").addEventListener("click", () => dlg.close());
-dlg.addEventListener("close", () => { frame.src = "about:blank"; });
+dlg.addEventListener("close", () => { frame.src = "about:blank"; renderAll(); });
 dlg.addEventListener("click", e => { if (e.target === dlg) dlg.close(); });
+document.getElementById("startBtn").onclick = e => { e.preventDefault(); const s = Arcade.state(); openDemo(projects.find(p => !s.tried[p.key]) || projects[0]); };
 
-// Theme toggle (remembered per browser; the page works fine without storage).
-const themes = ["auto", "light", "dark"];
-let theme = "auto";
-try { theme = localStorage.getItem("theme") || "auto"; } catch (e) {}
-const applyTheme = () => {
-  if (theme === "auto") document.documentElement.removeAttribute("data-theme");
-  else document.documentElement.setAttribute("data-theme", theme);
-  document.getElementById("theme").textContent = "◐ " + theme[0].toUpperCase() + theme.slice(1);
+// ---------- theme (remembered per browser; works without storage) ----------
+const root = document.documentElement;
+try { const t = localStorage.getItem("theme"); if (t) root.dataset.theme = t; } catch (e) {}
+document.getElementById("theme").onclick = () => {
+  const dark = root.dataset.theme ? root.dataset.theme === "dark" : matchMedia("(prefers-color-scheme: dark)").matches;
+  root.dataset.theme = dark ? "light" : "dark";
+  try { localStorage.setItem("theme", root.dataset.theme); } catch (e) {}
 };
-applyTheme();
-document.getElementById("theme").addEventListener("click", () => {
-  theme = themes[(themes.indexOf(theme) + 1) % themes.length];
-  try { localStorage.setItem("theme", theme); } catch (e) {}
-  applyTheme();
-});
 </script>
 </body>
 </html>
